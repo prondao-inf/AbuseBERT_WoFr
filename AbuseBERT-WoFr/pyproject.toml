@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abusebert-wofr"
+version = "1.0.0"
+description = "Détection de messages abusifs dans les tweets en code-mixte Wolof-Français"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Ibrahima [Nom de famille à compléter]" }
+]
+keywords = [
+    "TAL", "NLP", "hate speech detection", "code-mixing",
+    "wolof", "french", "BERT", "low-resource languages"
+]
+dependencies = [
+    "transformers==4.44.2",
+    "datasets==2.21.0",
+    "accelerate==0.34.2",
+    "evaluate==0.4.3",
+    "torch>=2.1.0",
+    "scikit-learn>=1.3.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "PyYAML>=6.0",
+    "huggingface_hub>=0.24.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

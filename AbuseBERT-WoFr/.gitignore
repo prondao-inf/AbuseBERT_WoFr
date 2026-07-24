@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+venv/
+.venv/
+build/
+dist/
+
+# Données sensibles (ne jamais versionner AWOFRO brut)
+data/*.csv
+data/*.json
+data/raw/
+!data/README.md
+
+# Résultats et checkpoints générés localement (créés automatiquement par les
+# scripts au fil de l'exécution — jamais versionnés)
+results/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environnement
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Si vous utilisez ce logiciel ou le modèle AbuseBERT-WoFr, merci de le citer comme suit."
+title: "AbuseBERT-WoFr : détection de messages abusifs dans les tweets en code-mixte Wolof-Français"
+type: software
+authors:
+  - family-names: "[Nom de famille à compléter]"
+    given-names: "Ibrahima"
+    affiliation: "[Institution à compléter]"
+    orcid: "https://orcid.org/[à compléter]"
+version: "1.0.0"
+date-released: "2026-01-01"
+license: MIT
+repository-code: "https://github.com/<votre-compte>/AbuseBERT-WoFr"
+keywords:
+  - traitement automatique des langues
+  - détection de discours haineux
+  - code-mixte
+  - wolof
+  - français
+  - BERT
+  - langues à faible ressource
+abstract: >
+  AbuseBERT-WoFr est un modèle BERT fine-tuné en deux phases (pré-entraînement
+  contextuel non supervisé puis fine-tuning supervisé) pour la détection de
+  messages abusifs dans les tweets en code-mixte Wolof-Français. Ce dépôt
+  contient le code source complet permettant de reproduire l'entraînement et
+  l'évaluation du modèle, ainsi que sa comparaison avec plusieurs modèles de
+  référence.
+preferred-citation:
+  type: thesis
+  title: "Détection de messages abusifs dans les tweets en code-mixte Wolof-Français"
+  authors:
+    - family-names: "[Nom de famille à compléter]"
+      given-names: "Ibrahima"
+  year: 2026
+  institution:
+    name: "[Institution à compléter]"

@@ -1,0 +1,40 @@
+name: Lint & Sanity Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install package (sans dépendances GPU lourdes)
+        run: |
+          pip install --upgrade pip
+          pip install -e . --no-deps
+          pip install pyyaml
+
+      - name: Vérifier la syntaxe de tous les fichiers Python
+        run: |
+          python -m py_compile $(find src scripts -name "*.py")
+
+      - name: Vérifier la validité de config.yaml
+        run: |
+          python -c "import yaml; yaml.safe_load(open('config/config.yaml'))"
+
+      - name: Vérifier la validité de CITATION.cff
+        run: |
+          python -c "import yaml; yaml.safe_load(open('CITATION.cff'))"
+
+      - name: Vérifier l'import du package
+        run: |
+          python -c "import abusebert_wofr; print(abusebert_wofr.__version__)"

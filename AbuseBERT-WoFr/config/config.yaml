@@ -1,0 +1,59 @@
+# ============================================================
+# Configuration — AbuseBERT-WoFr
+# Détection de messages abusifs dans les tweets Wolof-Français
+# ============================================================
+
+seed: 42
+
+# --- Fichiers de données ---
+# Corpus annoté AWOFRO : https://zenodo.org/records/14497425 (fichier "AnnDoom.csv",
+# à renommer en awofro_labeled.csv une fois placé dans data/ — voir data/README.md)
+data:
+  labeled_csv: "data/awofro_labeled.csv"
+  text_col: "Tweet"
+  label_col: "Class"
+
+  unlabeled_csv: "data/wolof_unlabeled.csv"
+  unlabeled_text_col: "text"
+
+  test_size: 0.30          # split 70/30 comme dans la thèse
+
+# --- Modèles de référence (baselines) ---
+# IMPORTANT : vérifiez et ajustez ces identifiants HuggingFace Hub
+# pour correspondre exactement aux checkpoints utilisés dans vos expérimentations.
+baseline_models:
+  BERT-base-uncased: "bert-base-uncased"
+  BERT-base-cased: "bert-base-cased"
+  CamemBERT: "camembert-base"
+  Davlan/BERT: "Davlan/bert-base-multilingual-cased-finetuned-wolof"
+  RoBERTa: "roberta-base"
+
+# --- Modèle de base pour AbuseBERT-WoFr ---
+abusebert:
+  base_model: "bert-base-uncased"
+  model_name: "AbuseBERT-WoFr"
+
+# --- Hyperparamètres communs (classification, Phase 2 + baselines) ---
+training:
+  max_length: 128
+  batch_size: 32
+  learning_rate: 2.0e-5
+  num_epochs_classification: 10
+  warmup_ratio: 0.10
+  weight_decay: 0.01
+  early_stopping_patience: 3
+
+# --- Hyperparamètres Phase 1 (MLM, AbuseBERT-WoFr uniquement) ---
+mlm:
+  mlm_probability: 0.15
+  num_epochs_mlm: 3
+
+# --- Chemins de sortie ---
+paths:
+  output_dir: "results"
+  splits_dir: "results/splits"
+  phase1_dir: "results/abusebert_phase1_mlm"
+  phase2_dir: "results/abusebert_phase2_finetune"
+  baselines_dir: "results/baselines"
+  final_table_csv: "results/resultats_comparatifs_finaux.csv"
+  final_table_tex: "results/table_results.tex"
